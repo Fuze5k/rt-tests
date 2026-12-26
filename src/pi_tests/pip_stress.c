@@ -244,7 +244,7 @@ void *mmap_page(void)
 	void *mptr;
 	long pgsize = sysconf(_SC_PAGE_SIZE);
 
-	mptr = mmap(NULL, pgsize, PROTRW, MMAP_FLAGS, 0, 0);
+	mptr = mmap(NULL, pgsize, PROTRW, MMAP_FLAGS, -1, 0);
 	if (mptr == MAP_FAILED) {
 		perror("In function mmap_page - mmap");
 		exit(1);
