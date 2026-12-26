@@ -520,10 +520,16 @@ int main(int argc, char **argv)
 		int fd, len, allstopped = 0;
 
 		if (!verbose && !quiet) {
+			len = 0;
 			fd = open("/proc/loadavg", O_RDONLY, 0666);
-			len = read(fd, &lavg, 255);
-			close(fd);
-			lavg[len-1] = 0x0;
+			if (fd >= 0) {
+				len = read(fd, &lavg, 255);
+				close(fd);
+			}
+			if (len > 0)
+				lavg[len-1] = 0x0;
+			else
+				strcpy(lavg, "n/a");
 			printf("%s          \n\n", lavg);
 		}
 
